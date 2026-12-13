@@ -7,7 +7,7 @@ const { drawParticles } = require("./world/particles");
 
 const running = () => !r.WindowShouldClose();
 
-const setup = () => {
+const initializeScreen = () => {
   const screen = {
     width: 1000,
     height: 600,
@@ -19,22 +19,24 @@ const setup = () => {
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
+  return screen;
+};
+
+const setup = () => {
+  const screen = initializeScreen();
   const world = createWorld(screen);
 
   return { screen, world };
 };
 
-const update = (simulation) => {
-  const { screen, world } = simulation;
+const update = ({ screen, world }) => {
   const dt = r.GetFrameTime();
 
   handleInput(world, dt);
   updateSimulation(world, screen, dt);
 };
 
-const draw = (simulation) => {
-  const { world } = simulation;
-
+const draw = ({ world }) => {
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
